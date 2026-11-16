@@ -1,54 +1,55 @@
+import 'package:aula01/features/chat/store/domain/entities/product.dart';
+import 'package:aula01/features/chat/store/infra/data/product_repository.dart';
+import 'package:aula01/features/chat/store/presentation/bloc/product_list_bloc.dart';
+import 'package:aula01/features/chat/store/presentation/bloc/product_list_state.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class ProductListPage extends StatelessWidget {
   const ProductListPage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Catálogo de Produtos'),
-        backgroundColor: const Color(0xFF3F2B96), // Tom roxo inspirado no protótipo
-        foregroundColor: Colors.white,
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.shopping_bag_outlined),
-            onPressed: () {},
-          ),
-        ],
-      ),
-      body: ListView(
-        padding: const EdgeInsets.all(8.0),
-        children: const [
-          ProductItemCard(
-            name: 'Mascara para cilios',
-            category: 'Beleza',
-            price: 'R\$ 9,99',
-            rating: '4,9',
-            imageUrl: 'https://cdn.dummyjson.com/product-images/beauty/essence-mascara-lash-princess/1.webp',
-          ),
-          ProductItemCard(
-            name: 'Roupas Femeninas',
-            category: 'Estilo',
-            price: 'R\$ 140,00',
-            rating: '4,6',
-            imageUrl: 'https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcRuo_HS3l9y--Sn1ZKTya-IGAvbNlrDqS1szfA2LHa8q6bcFJXB84WqvWT_UHKJrkVfSbf4Xb49yhhOwdTb2Vsg2nlpaFigohNgq7jRSJkZ7XgFfk3kcY7Zuw&usqp=CAc',
-          ),
-          ProductItemCard(
-            name: 'Perfume Florata Red',
-            category: 'Fragrâncias',
-            price: 'R\$ 49,99',
-            rating: '4,8',
-            imageUrl: 'https://cdn.dummyjson.com/product-images/fragrances/perfume-floral/1.webp',
-          ),
-          ProductItemCard(
-            name: 'Creme Salon line',
-            category: 'cósmetico',
-            price: 'R\$ 40,00',
-            rating: '4,5',
-            imageUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ4uEYx0sX5yhzj-k8rbolERYiO_Hcza-JdirH0VwEKdQ&s=10',
-          ),
-        ],
+     return BlocProvider(
+      create: (BuildContext context) => ProductListBloc(),
+      child: Scaffold(
+        appBar: AppBar(title: Text('Conversas')),
+        body: BlocBuilder<ProductListBloc, ProductListState>(
+          builder: (context, state) {
+            if (state is ProductListSuccess) {
+              return ListView.builder(
+                itemCount: state.products.length,
+                itemBuilder: (BuildContext context, int i) {
+                 Product product = state.products[i];
+                  return ListTile(
+                  
+           
+                    title: Text(product.nome),
+                    subtitle: Text("${product.id}"),
+                    leading: Image.network(product.url),
+                   trailing: Column(mainAxisAlignment:MainAxisAlignment., children: [
+                    Text(product.avaliacao)
+                   ]),
+                    );
+                    );
+                  );
+                },
+    
+            }
+
+            if (state is ProductListFailure) {
+                return Column (
+               mainAxisAlignment: MainAxisAlignment.center,
+               children: [ Center(child : Text(state.msg))],
+            );
+            }
+
+            return Column (
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [ Center(child : CircularProgressIndicator())],
+            );
+          },
+        ),
       ),
     );
   }
@@ -126,3 +127,38 @@ class ProductItemCard extends StatelessWidget {
     );
   }
 }
+//   body: ListView(
+    //     padding: const EdgeInsets.all(8.0),
+    //     children: const [
+    //       ProductItemCard(
+    //         name: 'Mascara para cilios',
+    //         category: 'Beleza',
+    //         price: 'R\$ 9,99',
+    //         rating: '4,9',
+    //         imageUrl: 'https://cdn.dummyjson.com/product-images/beauty/essence-mascara-lash-princess/1.webp',
+    //       ),
+    //       ProductItemCard(
+    //         name: 'Roupas Femeninas',
+    //         category: 'Estilo',
+    //         price: 'R\$ 140,00',
+    //         rating: '4,6',
+    //         imageUrl: 'https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcRuo_HS3l9y--Sn1ZKTya-IGAvbNlrDqS1szfA2LHa8q6bcFJXB84WqvWT_UHKJrkVfSbf4Xb49yhhOwdTb2Vsg2nlpaFigohNgq7jRSJkZ7XgFfk3kcY7Zuw&usqp=CAc',
+    //       ),
+    //       ProductItemCard(
+    //         name: 'Perfume Florata Red',
+    //         category: 'Fragrâncias',
+    //         price: 'R\$ 49,99',
+    //         rating: '4,8',
+    //         imageUrl: 'https://cdn.dummyjson.com/product-images/fragrances/perfume-floral/1.webp',
+    //       ),
+    //       ProductItemCard(
+    //         name: 'Creme Salon line',
+    //         category: 'cósmetico',
+    //         price: 'R\$ 40,00',
+    //         rating: '4,5',
+    //         imageUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ4uEYx0sX5yhzj-k8rbolERYiO_Hcza-JdirH0VwEKdQ&s=10',
+    //       ),
+    //     ],
+    //   ),
+   
+    // );

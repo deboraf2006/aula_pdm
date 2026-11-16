@@ -1,5 +1,4 @@
 
-
 class Product {
     int id;
     String nome ;
