@@ -6,19 +6,19 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 
 class ProductListBloc extends Bloc<ProductListEvent, ProductListState> {
-  final ProductRepository productRepository;
+  final ProductRepository productRepository = ProductRepository();
 
-  ProductListBloc(this.productRepository) : super(ProductListLoading()) {
+  ProductListBloc() : super(ProductListLoading()) {
     // Captura o evento de inicialização
     on<ProductListInitialize>((event, emit) async {
-      await Future.delayed(const Duration(seconds: 5));
+      //await Future.delayed(const Duration(seconds: 2));
       
       //
-      List<Product> dados = productRepository.getAllProducts();
+      List<Product> dados = await productRepository.getAllProducts();
       if (dados.isNotEmpty) {
         emit(ProductListSuccess(products: dados));
       } else {
-        emit(ProductListFailure());
+        emit(ProductListFailure(msg: 'Falha'));
       }
     });
 

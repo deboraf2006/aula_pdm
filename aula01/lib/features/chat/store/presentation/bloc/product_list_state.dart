@@ -13,6 +13,7 @@ class ProductListSuccess extends ProductListState {
 }
 
 class ProductListFailure extends ProductListState {
-  
+  final String msg;
+  ProductListFailure({required this.msg});
   
 }
