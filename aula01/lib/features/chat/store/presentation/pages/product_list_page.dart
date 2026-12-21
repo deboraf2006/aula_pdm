@@ -7,7 +7,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class ProductListPage extends StatelessWidget {
-  const ProductListPage({super.key});
+   final TextEditingController ctrl = TextEditingController();
+   ProductListPage({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -34,28 +35,65 @@ class ProductListPage extends StatelessWidget {
             ),
           ),
         ),
+
         body: BlocBuilder<ProductListBloc, ProductListState>(
           builder: (context, state) {
             if (state is ProductListSuccess) {
-              return ListView.builder(
-                itemCount: state.products.length,
-                itemBuilder: (BuildContext context, int i) {
-                  Product product = state.products[i];
-                  return ListTile(
-                    title: Text(product.nome),
-                    subtitle: Text(product.categoria),
-                    leading: Image.network(product.url),
-                    trailing: Column(
-                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                      children: [
-                        Text('  ${product.preco}'),
-                        Text('  ${product.avaliacao}'),
-                      ],
-                    ),
-                  );
-                },
-              );
-            }
+              return Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: SearchBar(
+              controller: ctrl,
+              autoFocus: true,
+              hintText: 'Pesquisar...',
+              trailing: [
+                IconButton(
+                  onPressed: () {
+                    ctrl.clear();
+                    context.read<ProductListBloc>().add(
+                      ProductListSearch(text: ''),
+                    );
+                  },
+                  icon: const Icon(Icons.cancel),
+                ),
+              ],
+              onChanged: (value) => context.read<ProductListBloc>().add(
+                ProductListSearch(text: value),
+              ),
+            ),
+          ),
+
+          Expanded(
+            child: ListView.builder(
+              itemCount: state.products.length,
+              itemBuilder: (BuildContext context, int i) {
+                Product product = state.products[i];
+
+                return ListTile(
+                  title: Text(product.nome),
+                  subtitle: Text(product.categoria),
+                  leading: Image.network(product.url),
+                  trailing: Column(
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    children: [
+                      Text('  ${product.preco}'),
+                      Text('  ${product.avaliacao}'),
+                    ],
+                  ),
+                );
+              },
+            ),
+          ),
+        ],
+      );
+    }
+            
+
+
+
+
+
 
             if (state is ProductListFailure) {
               return Column(
